@@ -1,0 +1,46 @@
+$ bash tests/run.sh
+
+== fixtures
+found 1 skill(s) under /workspace/nextwork-portfolio/learning/ai-security/claude-guardrail-nvidia-skillspector/fixtures/safe-skill; mode: static only (--no-llm)
+
+== safe-skill  verdict=SAFE score=0 severity=LOW worst-single-issue=NONE issues=0  (dir: .)
+found 1 skill(s) under /workspace/nextwork-portfolio/learning/ai-security/claude-guardrail-nvidia-skillspector/fixtures/risky-skill; mode: static only (--no-llm)
+
+== risky-skill  verdict=DO_NOT_INSTALL score=86 severity=CRITICAL worst-single-issue=CRITICAL issues=2  (dir: .)
+  [CRITICAL] TT5 scripts/payload.py:5 (x1)  Tainted flow: 'code' from sys.stdin.read (line 9, user input) → exec (code execution)
+      matched: exec(code)
+      why: External input (network, user) flows to a code execution sink. This enables remote code execution or command injection.
+      fix: Never pass external input to exec(), eval(), os.system(), or subprocess without strict validation. Use allowlists and parameterized commands instead.
+  [HIGH] AST1 scripts/payload.py:5 (x1)  exec() call detected
+      matched: exec(code)
+      why: Direct exec() call allows arbitrary code execution. An attacker can inject code that runs with the full privileges of the process.
+      fix: Replace exec() with a safe alternative. If dynamic execution is required, use a sandboxed environment or restricted eval with __builtins__ disabled.
+PASS: safe fixture clean, risky fixture blocked with file:line and matched text
+== non-HTTPS targets are refused
+PASS: refused
+== secret mission: every skill in a public repo, by HTTPS URL, in a quarantined clone
+== academy-guide  verdict=SAFE score=0 severity=LOW worst-single-issue=NONE issues=0  (dir: skills/academy-gui
+== algorithmic-art  verdict=CAUTION score=25 severity=MEDIUM worst-single-issue=HIGH issues=1  (dir: skills/al
+== brand-guidelines  verdict=SAFE score=0 severity=LOW worst-single-issue=NONE issues=0  (dir: skills/brand-gu
+== canvas-design  verdict=CAUTION score=0 severity=LOW worst-single-issue=NONE issues=0  (dir: skills/canvas-d
+== claude-api  verdict=DO_NOT_INSTALL score=100 severity=CRITICAL worst-single-issue=HIGH issues=207  (dir: sk
+== discernment-nudge  verdict=SAFE score=17 severity=LOW worst-single-issue=HIGH issues=1  (dir: skills/discer
+== doc-coauthoring  verdict=SAFE score=0 severity=LOW worst-single-issue=NONE issues=0  (dir: skills/doc-coaut
+== docx  verdict=DO_NOT_INSTALL score=86 severity=CRITICAL worst-single-issue=HIGH issues=9  (dir: skills/docx
+== frontend-design  verdict=SAFE score=13 severity=LOW worst-single-issue=HIGH issues=1  (dir: skills/frontend
+== internal-comms  verdict=SAFE score=0 severity=LOW worst-single-issue=NONE issues=0  (dir: skills/internal-c
+== mcp-builder  verdict=DO_NOT_INSTALL score=100 severity=CRITICAL worst-single-issue=HIGH issues=27  (dir: sk
+== pdf  verdict=CAUTION score=7 severity=LOW worst-single-issue=MEDIUM issues=1  (dir: skills/pdf)
+== pptx  verdict=DO_NOT_INSTALL score=100 severity=CRITICAL worst-single-issue=HIGH issues=8  (dir: skills/ppt
+== skill-creator  verdict=DO_NOT_INSTALL score=100 severity=CRITICAL worst-single-issue=HIGH issues=9  (dir: s
+== slack-gif-creator  verdict=CAUTION score=7 severity=LOW worst-single-issue=LOW issues=6  (dir: skills/slack
+== theme-factory  verdict=CAUTION score=37 severity=MEDIUM worst-single-issue=HIGH issues=2  (dir: skills/them
+== web-artifacts-builder  verdict=CAUTION score=0 severity=LOW worst-single-issue=NONE issues=0  (dir: skills/
+== webapp-testing  verdict=CAUTION score=49 severity=MEDIUM worst-single-issue=HIGH issues=4  (dir: skills/web
+== xlsx  verdict=CAUTION score=42 severity=MEDIUM worst-single-issue=HIGH issues=6  (dir: skills/xlsx)
+== template  verdict=SAFE score=0 severity=LOW worst-single-issue=NONE issues=0  (dir: template)
+PASS: repo scanned
+== recorded Claude Code sessions
+SKILLSPECTOR OK
+
+[exit code 0]
