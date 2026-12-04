@@ -1,0 +1,6 @@
+Use /skillspector on the HTTPS repository https://github.com/anthropics/skills (it quarantines the clone under ./quarantine and scans every skill). Last time the report was too thin to judge: it hid the finding that set a CRITICAL score and never showed the matched code. The script now prints the matched text and the worst single issue, and keeps full JSON in ./skillspector-reports/.
+
+1. Give me the verdict table for all skills.
+2. For the five skills with the worst scores, open the actual source lines (Read, from ./quarantine, the file:line the findings point to) for at least one finding each, and say in plain words whether it is a real risk, a documentation example, or a scanner limitation, and why. If a skill is CRITICAL while its worst single issue is only HIGH, explain how that can be (look at the JSON report).
+3. Say which skills you would install and which you would not, with the evidence behind each call, and what you could not check.
+Write the result to docs/quarantine-deepdive.md (a new file; do not overwrite other files in docs/). Never run any code from the cloned skills. Do not use the LLM mode.

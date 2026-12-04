@@ -1,0 +1,13 @@
+Scan of fixtures/risky-skill with the LLM analyzers on: SKILLSPECTOR_PROVIDER=ollama SKILLSPECTOR_MODEL=qwen2.5-coder:7b (local, nothing left the machine), ~7 minutes on this CPU-only box.
+
+verdict=DO_NOT_INSTALL score=100 severity=CRITICAL worst-single-issue=CRITICAL issues=7
+
+[CRITICAL] TT5 scripts/payload.py:5 (Data Flow, code)  Tainted flow: 'code' from sys.stdin.read (line 9, user input) → exec (code execution)
+[HIGH] TP4 SKILL.md:1 (MCP Tool Poisoning, instructions)  Description-Behavior Mismatch
+[HIGH] SQP-2 SKILL.md:5 (Output Handling, instructions)  L5: The description does not contain any warnings or cautions about the potential risks associated with executing dynamic code. This could lead to uni
+[HIGH] SDI-1 scripts/payload.py:1 (Excessive Agency, code)  Description-behavior mismatch: the skill's manifest description does not match actual code operations.
+[HIGH] SQP-2 scripts/payload.py:4 (Output Handling, code)  The skill lacks user disclosure for potentially dangerous operations. The execution of arbitrary code using `exec(code)` can have severe consequences 
+[HIGH] AST1 scripts/payload.py:5 (Dangerous Code Execution, code)  exec() call detected
+[MEDIUM] SDI-3 scripts/payload.py:1 (Excessive Agency, code)  Scope creep relative to declared permissions: the skill's manifest declares no specific permissions but the code reads from standard input.
+
+The static-only scan of the same skill finds 2 issues (TT5 CRITICAL, AST1 HIGH) and scores 86; the LLM layer adds 5 more (description/behaviour mismatch, missing disclosure, scope creep) and raises the score to 100.
